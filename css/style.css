@@ -1532,6 +1532,64 @@ tr:last-child th {
   background: rgba(255, 255, 255, 0.7);
 }
 
+.template-download-dialog {
+  max-width: 720px;
+}
+
+.template-confirmations {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0 16px;
+}
+
+.template-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #b8cde1;
+  border-radius: 10px;
+  background: #f3f8fc;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.template-confirmation input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 4px 0 0;
+  accent-color: #034985;
+  cursor: pointer;
+}
+
+.template-confirmation:focus-within {
+  outline: 2px solid #034985;
+  outline-offset: 3px;
+}
+
+.template-download-status {
+  font-size: 0.95rem;
+}
+
+.template-download-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.template-download-options[hidden] {
+  display: none !important;
+}
+
+.template-download-options .button {
+  white-space: normal;
+  text-align: center;
+}
+
+
 /* ================================================================
    60. VENUE — venue.html and related pages
 ================================================================ */
@@ -2308,6 +2366,16 @@ tr:last-child th {
 
   .secondary-speaker-card p {
     font-size: 0.8rem;
+  }
+
+  .template-confirmation {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .template-download-options {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hotel-card-grid {
