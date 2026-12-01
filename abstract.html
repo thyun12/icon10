@@ -84,6 +84,14 @@
           <li>For oral and poster presentation instructions, see the <strong>Presentation Guidelines</strong>.</li>
         </ul>
 
+        <div class="button-group">
+          <button class="button primary" id="online-template-open" type="button" aria-haspopup="dialog"
+            aria-controls="online-template-dialog">Download Abstract Template</button>
+          <button class="button secondary presenter-info-button" id="presenter-info-open" type="button">
+            Presentation Guidelines
+          </button>
+        </div>
+
         <div class="submission-methods">
           <div class="submission-tabs" role="tablist" aria-label="Abstract submission method">
             <button type="button" class="submission-tab" role="tab" id="submission-form-tab"
@@ -102,18 +110,9 @@
               </p>
             </div>
             <div class="button-group">
-              <!-- <a class="button primary" aria-disabled="true">
-                Submission Opens Soon
-              </a> -->
               <a class="button primary" href="https://forms.gle/ktegbe4KFxRhbqTk8" target="_blank" rel="noopener">
                 Submit Abstract
               </a>
-              <button class="button primary" id="online-template-open" type="button" aria-haspopup="dialog">
-                Download Abstract Template
-              </button>
-              <button class="button secondary presenter-info-button" id="presenter-info-open" type="button">
-                Presentation Guidelines
-              </button>
             </div>
           </div>
 
@@ -125,48 +124,52 @@
                 below. Complete both pages of the template, including the abstract, submission details and declarations.
               </p>
               <p class="submission-email-instructions">
-                <strong>Email submission opens on December 1, 2026.</strong><br>
-                The submission email address and instructions will be provided when submissions open.
-              </p>
-              <!--
-              <p class="submission-email-instructions">
                 <strong>Attach the completed .docx file and send it by email.</strong><br>
                 <strong>To</strong> · <span class="submission-email-address">icon10support@kaist.ac.kr</span><br>
                 <strong>Subject</strong> · ICoN10 Abstract Submission
               </p>
               <p>We will send you a <strong>confirmation of receipt within two business days</strong> of receiving your
                 submission. If you do not receive a confirmation, please contact us at icon10support@kaist.ac.kr.</p>
-              -->
-            </div>
-            <div class="button-group">
-              <span class="button primary" aria-disabled="true">Submit by Email</span>
-              <a class="button primary" href="files/ICoN10_Abstract_Template_Email_Submission.docx" download>
-                Download Abstract Template (Email)
-              </a>
-              <button class="button secondary presenter-info-button" id="email-presenter-info-open" type="button">
-                Presentation Guidelines
-              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <dialog class="presenter-modal" id="online-template-dialog" aria-labelledby="online-template-title"
-      aria-describedby="online-template-description">
+    <dialog class="presenter-modal template-download-dialog" id="online-template-dialog"
+      aria-labelledby="online-template-title" aria-describedby="online-template-description">
       <div class="presenter-modal-content">
         <form method="dialog">
           <button class="presenter-modal-close" type="submit" aria-label="Close download confirmation">×</button>
         </form>
-        <h3 id="online-template-title">This template is for submission through Google Forms.</h2>
-          <p id="online-template-description">If you cannot access or use Google Forms, use the email template and
-            complete both pages.</p>
-          <div class="button-group">
-            <a class="button primary" id="online-template-download" href="files/ICoN10_Abstract_Template.docx" download>
-              Download
-            </a>
-            <button class="button secondary" id="online-template-email" type="button">Email Submission</button>
-          </div>
+        <h2 id="online-template-title">Before You Download</h2>
+        <p id="online-template-description">Please confirm both statements to choose your template.</p>
+        <div class="template-confirmations">
+          <label class="template-confirmation">
+            <input type="checkbox" id="template-method-confirm" data-template-confirm>
+            <span>I understand that <strong>Google Forms is the standard submission method</strong>.
+              If I cannot access or use Google Forms, I must download the <strong>email submission template</strong>
+              and complete both pages.</span>
+          </label>
+          <label class="template-confirmation">
+            <input type="checkbox" id="template-instructions-confirm" data-template-confirm>
+            <span>I understand that I must <strong>follow the template instructions carefully</strong>
+              and complete all required information in the original Word input fields.
+              <strong>Missing information, deleted input fields or incorrect entries</strong> may prevent my submission from being
+              processed and require me to submit it again.</span>
+          </label>
+        </div>
+        <p class="template-download-status" id="template-download-status" role="status" aria-live="polite"
+          aria-atomic="true">Check both boxes to show the download buttons.</p>
+        <div class="template-download-options" id="template-download-options" hidden>
+          <a class="button primary" id="online-template-download" href="files/ICoN10_Abstract_Template.docx" download>
+            Standard Template (Google Forms)
+          </a>
+          <a class="button secondary" id="email-template-download"
+            href="files/ICoN10_Abstract_Template_Email_Submission.docx" download>
+            Email Submission Template
+          </a>
+        </div>
       </div>
     </dialog>
 
@@ -273,7 +276,8 @@
 
   <script src="js/main.js"></script>
   <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "74a565680a984335861e6d2407d41132"}'></script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "74a565680a984335861e6d2407d41132"}'></script>
 </body>
 
 </html>
