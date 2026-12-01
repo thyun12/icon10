@@ -477,16 +477,31 @@ if (
   const templateDialog = document.getElementById('online-template-dialog');
   if (!templateDialog) return;
 
-  document.getElementById('online-template-open').addEventListener('click', () => {
-    templateDialog.showModal();
+  const confirmations = Array.from(templateDialog.querySelectorAll('[data-template-confirm]'));
+  const downloadOptions = document.getElementById('template-download-options');
+  const downloadStatus = document.getElementById('template-download-status');
+  if (confirmations.length !== 2 || !downloadOptions || !downloadStatus) return;
+
+  function updateDownloadOptions() {
+    const ready = confirmations.every(input => input.checked);
+    downloadOptions.hidden = !ready;
+    downloadStatus.textContent = ready
+      ? 'Choose the template for your submission method.'
+      : 'Check both boxes to show the download buttons.';
+  }
+
+  document.querySelectorAll('#online-template-open, [data-template-open]').forEach(button => {
+    button.addEventListener('click', () => {
+      confirmations.forEach(input => { input.checked = false; });
+      updateDownloadOptions();
+      templateDialog.showModal();
+    });
   });
-  document.getElementById('online-template-download').addEventListener('click', () => {
-    templateDialog.close();
+  confirmations.forEach(input => input.addEventListener('change', updateDownloadOptions));
+  downloadOptions.addEventListener('click', event => {
+    if (!confirmations.every(input => input.checked)) event.preventDefault();
   });
-  document.getElementById('online-template-email').addEventListener('click', () => {
-    templateDialog.close();
-    activateTab(document.getElementById('submission-email-tab'), true);
-  });
+  updateDownloadOptions();
   templateDialog.addEventListener('click', (event) => {
     if (event.target === templateDialog) templateDialog.close();
   });
